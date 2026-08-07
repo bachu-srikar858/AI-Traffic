@@ -1,0 +1,30 @@
+services:
+  # 1. Python FastAPI ML Service
+  - type: web
+    name: traffic-optima-ml
+    env: python
+    repo: https://github.com/your-username/traffic-optima-ai
+    rootDir: ml-service
+    buildCommand: pip install -r requirements.txt && python scripts/train_model.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PORT
+        value: 10000
+
+  # 2. Next.js 15 Web Console
+  - type: web
+    name: traffic-optima-console
+    env: node
+    repo: https://github.com/your-username/traffic-optima-ai
+    rootDir: web
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ML_API_URL
+        sync: false # Point to render service url of traffic-optima-ml

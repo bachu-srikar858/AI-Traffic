@@ -1,0 +1,30 @@
+# Dependency directories
+web/node_modules/
+node_modules/
+
+# Next.js build output
+web/.next/
+web/out/
+
+# Python cache and environments
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+ENV/
+.pytest_cache/
+
+# Local environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Joblib models (will be built containerized or locally)
+ml-service/app/models/*.joblib
+
+# OS files
+.DS_Store
+Thumbs.db

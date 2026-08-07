@@ -1,0 +1,24 @@
+# Supabase config.toml
+
+project_id = "pwtlanlhaptruzxrxwbm"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+
+[studio]
+port = 54323
+
+[auth]
+enabled = true
+port = 9999
+
+[storage]
+enabled = true
+port = 50021
