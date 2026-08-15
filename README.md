@@ -179,3 +179,4 @@ npm run test # If Vitest/Jest is configured in scripts
 - [x] **JWT User Context validation** for admin controls and override requests.
 - [x] **Indexing** on compound keys (`traffic_data(road_id, recorded_at)`) for query optimization.
 - [x] **Dynamic Canvas Rendering** on live maps to prevent map widget dependency crashes.
+"# AI-Traffic" 
